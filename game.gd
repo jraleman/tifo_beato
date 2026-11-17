@@ -74,6 +74,7 @@ static func manifest() -> GameManifest:
 	}
 	var theme := GameTheme.new()
 	theme.logo_texture_path = "res://games/tifo_beato/assets/game-icon.png"
+	theme.cover_texture_path = "res://games/tifo_beato/assets/cover.png"
 	theme.accent = Options.BUCKET
 	theme.light = Options.CREAM
 	theme.plaque_color = Options.NAVY
