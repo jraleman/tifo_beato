@@ -112,8 +112,12 @@ func _group(pool: int, data: Dictionary) -> void:
 		"drum": "tb_drum_bass" if pool == 2 else "tb_drum_bucket"}
 	capo.position.x = -0.6
 	model_root.add_child(capo)
+	var cloth := ShaderMaterial.new()
+	cloth.shader = Crowd.SHADER
+	cloth.set_shader_parameter("primary", capo.primary)
+	cloth.set_shader_parameter("reduced_motion", true)
 	for index in 3:
-		var fan := Builder.instance(Crowd.fan_mesh(), model_root, "SectionMate%d" % index)
+		var fan := Builder.instance(Crowd.fan_mesh(), model_root, "SectionMate%d" % index, cloth)
 		fan.position = Vector3(0.2 + index * 0.7, 0.0, -0.5)
 		fan.scale = Vector3.ONE * 0.75
 	if pool == 3:

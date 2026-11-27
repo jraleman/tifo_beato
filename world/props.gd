@@ -23,7 +23,12 @@ static func make(kind: String, primary := Options.BUCKET) -> Node3D:
 				builder.box(Vector3(0, 1.2, side * 0.85), Vector3(0.55, 0.1, 1.4),
 					Color.WHITE, Vector3(side * 0.2, 0, 0))
 				builder.box(Vector3(0, 1.2, side * 1.45), Vector3(0.5, 0.1, 0.25), Options.NAVY)
-			builder.ellipsoid(Vector3(0.59, 1.35, 0.24), Vector3.ONE * 0.09, Options.NAVY)
+				builder.ellipsoid(Vector3(0.59, 1.35, side * 0.217), Vector3.ONE * 0.09, Options.NAVY)
+				builder.ellipsoid(Vector3(0.045, 1.18, side * 0.29),
+					Vector3(0.43, 0.29, 0.25), Color("d0d6d4"))
+				for feather in 3:
+					builder.ellipsoid(Vector3(-0.22 + feather * 0.14, 1.19,
+						side * (1.39 + feather * 0.04)), Vector3(0.17, 0.085, 0.46), Options.NAVY, 8)
 		"beach_balls":
 			for index in 5:
 				builder.ellipsoid(Vector3((index - 2) * 0.8, 0.6 + index % 2 * 0.5, 0),
@@ -57,13 +62,18 @@ static func make(kind: String, primary := Options.BUCKET) -> Node3D:
 			builder.box(Vector3(0, 1.15, 0), Vector3(0.85, 1.2, 0.65), Color("a5cf56"))
 			for side in [-1, 1]:
 				builder.box(Vector3(side * 0.25, 0.4, 0), Vector3(0.3, 0.8, 0.35), Options.NAVY)
-				builder.box(Vector3(side * 0.45, 1.1, 0), Vector3(0.25, 1.0, 0.3), Color("a5cf56"))
+				builder.ellipsoid(Vector3(side * 0.45, 1.13, 0), Vector3(0.32, 1.08, 0.37), Color("a5cf56"))
 			builder.box(Vector3(0, 1.0, 0.35), Vector3(0.86, 0.14, 0.06), Options.CREAM)
 			builder.ellipsoid(Vector3(0, 2.0, 0), Vector3.ONE * 0.85, Color("dfa77d"))
 			builder.ellipsoid(Vector3(0, 2.4, 0), Vector3(1, 0.25, 0.8), Options.NAVY)
 			builder.box(Vector3(0, 2.38, 0.45), Vector3(1.0, 0.1, 0.55), Options.NAVY)
 			for side in [-1, 1]:
-				builder.box(Vector3(side * 0.17, 2.04, 0.4), Vector3(0.11, 0.1, 0.06), Options.NAVY)
+				builder.ellipsoid(Vector3(side * 0.16, 2.057, 0.381), Vector3(0.204, 0.183, 0.095), Options.CREAM)
+				builder.ellipsoid(Vector3(side * 0.16, 2.048, 0.423), Vector3(0.096, 0.115, 0.043), Options.NAVY)
+				builder.ellipsoid(Vector3(side * 0.45, 0.64, 0.055),
+					Vector3(0.25, 0.24, 0.28), Color("dfa77d"))
+			builder.ellipsoid(Vector3(0, 1.99, 0.41), Vector3(0.16, 0.15, 0.16), Color("dfa77d"))
+			builder.box(Vector3(0, 1.84, 0.39), Vector3(0.14, 0.033, 0.04), Options.NAVY)
 			builder.box(Vector3(0.55, 1.25, 0.45), Vector3(0.7, 0.9, 0.07), Color("ad855a"))
 		"drum_skin":
 			Builder.instance(Drum.make("tb_drum_bucket"), root, "SplitBucket")
@@ -96,5 +106,7 @@ static func make(kind: String, primary := Options.BUCKET) -> Node3D:
 			push_error("Tifo Beato: unknown prop " + kind)
 			return root
 	if kind not in ["bucket", "rival_drums"]:
-		Builder.instance(builder.finish(), root, "PaintedToyProp")
+		var character := kind in ["seagull", "steward", "coat", "inflatable"]
+		Builder.instance(builder.finish(), root, "PaintedToyProp",
+			preload("res://scripts/miniature_detail.gd").ink() if character else null)
 	return root

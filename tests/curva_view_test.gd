@@ -103,8 +103,12 @@ func _run() -> void:
 	tifo.call("present", 0, 0.0, 0.0, false, false)
 	tifo.call("present", 5, 8.0, 1.0, true, false)
 	tifo.call("present", 5, 8.0, 1.2, true, false)
-	_expect(float(tifo.get("_opacity")) > 0.1 and float(tifo.get("_opacity")) < 0.9,
-		"Reduced-motion tifos must really cross-fade rather than pop.")
+	var mascot := tifo.get("mascot") as MeshInstance3D
+	var feathers := mascot.get_active_material(0) as StandardMaterial3D
+	var opacity := float(tifo.get("_opacity"))
+	_expect(opacity > 0.1 and opacity < 0.9 and mascot.visible and feathers != null
+		and is_equal_approx(feathers.albedo_color.a, opacity),
+		"The visible owl must cross-fade with the rest of a reduced-motion tifo.")
 	tifo.call("present", 5, 8.0, 1.6, true, false)
 	_expect(is_equal_approx(float(tifo.get("_opacity")), 1.0), "The cross-fade must finish.")
 	await _test_real_input(game, settings)

@@ -12,8 +12,18 @@ func _ready() -> void:
 	var figure := Builder.new()
 	figure.box(Vector3(0, 0.6, 0), Vector3(0.55, 0.7, 0.38), Color.WHITE)
 	figure.ellipsoid(Vector3(0, 1.2, 0), Vector3.ONE * 0.55, Color.WHITE)
-	figure.box(Vector3(0, 0.2, 0), Vector3(0.55, 0.4, 0.32), Color("30343a"))
+	figure.box(Vector3(0, 0.36, 0), Vector3(0.55, 0.21, 0.32), Color("30343a"))
+	figure.ellipsoid(Vector3(0, 1.37, -0.015), Vector3(0.52, 0.22, 0.51), Color("453930"), 8)
+	for side: float in [-1.0, 1.0]:
+		figure.cylinder(Vector3(side * 0.16, 0.197, 0), 0.083, 0.26, Color.WHITE, Vector3.ZERO, 8)
+		figure.box(Vector3(side * 0.16, 0.068, 0.05), Vector3(0.22, 0.13, 0.32), Color("302e38"))
+		figure.ellipsoid(Vector3(side * 0.30, 0.79, 0), Vector3(0.20, 0.25, 0.24), Color.WHITE, 8)
+		figure.beam(Vector3(side * 0.34, 0.73, 0), Vector3(side * 0.42, 0.51, 0.09),
+			0.13, Color("e5b18a"))
+		figure.box(Vector3(side * 0.094, 1.23, 0.254), Vector3(0.11, 0.087, 0.033), Color.WHITE)
+		figure.box(Vector3(side * 0.091, 1.225, 0.272), Vector3(0.060, 0.066, 0.022), Color("302e38"))
 	players = _multi(figure.finish(), 14, "ToyFootballers")
+	players.material_override = preload("res://scripts/miniature_detail.gd").ink()
 	var sphere := SphereMesh.new()
 	sphere.radius = 0.28
 	sphere.height = 0.56

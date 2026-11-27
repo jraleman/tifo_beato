@@ -1,5 +1,6 @@
 shader_type spatial;
-render_mode cull_back;
+render_mode cull_back, specular_disabled;
+#include "res://scripts/character_ink.gdshaderinc"
 
 uniform float clock = 0.0;
 uniform float energy = 50.0;
@@ -20,6 +21,10 @@ void vertex() {
 	cloth_position = VERTEX.xy;
 	float phase = INSTANCE_CUSTOM.r * scatter * 6.283185;
 	float bounce = reduced_motion ? 0.0 : max(0.0, sin(clock * 7.0 + phase)) * energy * 0.003;
+	if (role > 0.87 && role < 0.94) {
+		float chant = 0.5 + raised * (reduced_motion ? 0.8 : 0.8 + 0.3 * sin(clock * 7.0 + phase));
+		VERTEX.y = 1.575 + (VERTEX.y - 1.575) * chant;
+	}
 	VERTEX.y += bounce;
 	if (role < 0.35) {
 		VERTEX.y += raised * 0.7;
@@ -47,6 +52,6 @@ void fragment() {
 		}
 		paint = mix(primary.rgb, secondary.rgb, alternate);
 	}
-	ALBEDO = paint;
-	ROUGHNESS = 0.9;
+	ALBEDO = ink_colour(paint, normalize(NORMAL), normalize(VIEW));
+	ROUGHNESS = 1.0;
 }

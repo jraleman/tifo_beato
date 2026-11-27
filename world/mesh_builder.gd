@@ -60,10 +60,11 @@ static func material() -> StandardMaterial3D:
 	result.roughness = 0.86
 	return result
 
-static func instance(mesh: Mesh, parent: Node3D, node_name: String) -> MeshInstance3D:
+static func instance(mesh: Mesh, parent: Node3D, node_name: String,
+	paint: Material = null) -> MeshInstance3D:
 	var node := MeshInstance3D.new()
 	node.name = node_name
 	node.mesh = mesh
-	node.material_override = material()
+	node.material_override = paint if paint != null else material()
 	parent.add_child(node)
 	return node

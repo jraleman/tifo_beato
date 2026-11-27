@@ -99,12 +99,19 @@ func _build() -> void:
 	owl.ellipsoid(Vector3(0, 2.1, 0), Vector3(6, 6, 3.5), _banner.primary)
 	for side in [-1, 1]:
 		owl.ellipsoid(Vector3(side * 1.2, 3.0, 1.5), Vector3(2.1, 2.3, 0.7), Color.WHITE)
-		owl.ellipsoid(Vector3(side * 1.2, 3.0, 1.9), Vector3.ONE * 0.75, Color("1d2a4a"))
+		owl.ellipsoid(Vector3(side * 1.1, 3.0, 1.89), Vector3(0.95, 1.15, 0.42), Color("1d2a4a"))
+		owl.ellipsoid(Vector3(side * 1.1 - 0.16, 3.22, 2.07), Vector3.ONE * 0.24, Color.WHITE)
+		owl.ellipsoid(Vector3(side * 2.48, 1.86, 0.53), Vector3(1.36, 2.67, 1.22),
+			_banner.secondary)
 		owl.cylinder(Vector3(side * 2.0, 5.0, 0), 0.7, 2.0, _banner.secondary,
 			Vector3(0, 0, side * -0.3), 8, 0.0)
 	owl.cylinder(Vector3(0, 2.5, 2), 0.5, 1.0, Color("f29045"),
 		Vector3(PI / 2.0, 0, 0), 6, 0.0)
-	mascot = Builder.instance(owl.finish(), self, "UnholyInflatableOwl")
+	# The reveal fades this instance; the shared opaque character ink cannot fade.
+	var feathers := Builder.material()
+	feathers.diffuse_mode = BaseMaterial3D.DIFFUSE_TOON
+	feathers.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+	mascot = Builder.instance(owl.finish(), self, "UnholyInflatableOwl", feathers)
 	mascot.position = Vector3(0, 5, -19)
 	smoke = MultiMeshInstance3D.new()
 	smoke.name = "SoftCartoonSmoke"
